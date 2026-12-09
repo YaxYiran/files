@@ -1,0 +1,253 @@
+    KALI LINUX — FILE MANAGEMENT CHEAT SHEET
+    ========================================
+
+    1. FILE CREATION
+    ----------------
+    touch file.txt                  Create empty file or update timestamps
+    touch a.txt b.txt               Create multiple files
+    cat > file.txt                  Write content (Ctrl+D to finish)
+    cat >> file.txt                 Append content (Ctrl+D to finish)
+    echo "Hello" > file.txt         Write/overwrite text
+    echo "Hello" >> file.txt        Append text
+    nano file.txt                   Create or edit using Nano
+    vim file.txt                    Create or edit using Vim
+    truncate -s 0 file.txt          Empty a file
+
+    2. READING FILES
+    ----------------
+    cat file.txt                    Display entire file
+    cat -n file.txt                 Display numbered lines
+    tac file.txt                    Display lines in reverse order
+    less file.txt                   Scroll through file (q to exit)
+    more file.txt                   Read page by page
+    head file.txt                   First 10 lines
+    head -n 5 file.txt              First 5 lines
+    tail file.txt                   Last 10 lines
+    tail -n 5 file.txt              Last 5 lines
+    tail -f file.txt                Monitor changes (Ctrl+C to stop)
+    nl file.txt                     Number lines
+    strings file.bin                Extract printable strings
+    xxd file.txt                    Hexadecimal representation
+
+    3. EDITING FILES
+    ----------------
+    nano file.txt
+      Ctrl+O   Save (press Enter to confirm)
+      Ctrl+X   Exit
+      Ctrl+W   Search
+      Ctrl+K   Cut line
+      Ctrl+U   Paste
+      Ctrl+\   Find and replace
+
+    vim file.txt
+      i        Insert mode
+      Esc      Normal mode
+      :w       Save
+      :q       Exit
+      :wq      Save and exit
+      :q!      Exit without saving
+      dd       Delete line
+      yy       Copy line
+      p        Paste
+      u        Undo
+      /word    Search
+
+    sed -i 's/Hello/World/g' file.txt   Replace Hello with World
+    sed -i '3d' file.txt                Delete third line
+
+    4. DIRECTORY MANAGEMENT
+    -----------------------
+    pwd                             Current directory path
+    ls                              List files and directories
+    ls -a                           Include hidden files
+    ls -l                           Detailed listing
+    ls -la                          All files with details
+    ls -lh                          Human-readable sizes
+    ls -R                           Recursive listing
+    cd folder                       Enter directory
+    cd ..                           Parent directory
+    cd ../..                        Go up two directories
+    cd ~                            Home directory
+    cd /                            Root directory
+    cd -                            Previous directory
+    mkdir folder                    Create directory
+    mkdir -p a/b/c                  Create nested directories
+    rmdir folder                    Delete empty directory
+    tree                            Display directory tree
+
+    5. COPYING, MOVING AND RENAMING
+    -------------------------------
+    cp a.txt b.txt                  Copy file
+    cp file.txt folder/             Copy into directory
+    cp -r folder1 folder2           Copy directory recursively
+    cp -i a.txt b.txt               Prompt before overwriting
+    cp -v a.txt b.txt               Show copying details
+    mv a.txt b.txt                  Rename file
+    mv file.txt folder/             Move file
+    mv folder1 folder2              Move or rename directory
+    mv -i a.txt b.txt               Prompt before overwriting
+
+    6. DELETING FILES AND DIRECTORIES
+    --------------------------------
+    rm file.txt                     Delete file
+    rm a.txt b.txt                  Delete multiple files
+    rm -i file.txt                  Prompt before deleting
+    rm -f file.txt                  Delete without prompting
+    rm -r folder                    Delete directory and contents
+    rm -rf folder                   Force recursive deletion
+    rm *.txt                        Delete matching text files
+    rmdir folder                    Delete empty directory
+    WARNING: rm generally bypasses the recycle bin. Be careful with -rf and wildcards.
+
+    7. SEARCHING FILES AND CONTENT
+    -----------------------------
+    find . -name "file.txt"          Find by name
+    find . -name "*.txt"             Find matching names
+    find . -iname "file.txt"         Case-insensitive search
+    find . -type d                  Find directories
+    find . -type f                  Find regular files
+    find . -size +10M               Find files larger than 10 MiB
+    find . -empty                   Find empty files/directories
+    locate file.txt                 Search indexed paths
+    which python                    Find executable path
+    whereis python                  Find binary, source and manual locations
+    grep "hello" file.txt           Search text
+    grep -i "hello" file.txt        Case-insensitive search
+    grep -n "hello" file.txt        Show matching line numbers
+    grep -r "hello" folder/         Recursive content search
+    grep -v "hello" file.txt        Show nonmatching lines
+    grep -c "hello" file.txt        Count matching lines
+
+    8. FILE INFORMATION
+    -------------------
+    file example.txt                Identify file type
+    stat file.txt                   Detailed metadata
+    du -h file.txt                  Disk usage
+    du -sh folder/                  Total directory disk usage
+    df -h                           Available filesystem space
+    wc file.txt                     Count lines, words and bytes
+    wc -l file.txt                  Count lines
+    wc -w file.txt                  Count words
+    wc -m file.txt                  Count characters
+    md5sum file.txt                 MD5 checksum
+    sha256sum file.txt              SHA-256 checksum
+
+    9. PERMISSIONS AND OWNERSHIP
+    ----------------------------
+    r = read (4), w = write (2), x = execute (1)
+    Permission digits represent owner, group and others.
+    Example: rwxr-xr-- = 754
+    chmod +x script.sh              Add execute permission
+    chmod -x script.sh              Remove execute permission
+    chmod u+w file.txt              Give owner write permission
+    chmod 755 file.txt              Owner rwx, group/others r-x
+    chmod 644 file.txt              Owner rw-, group/others r--
+    chmod 600 file.txt              Owner rw-, group/others ---
+    chmod 777 file.txt              Everyone rwx (avoid unless necessary)
+    chmod -R 755 folder/            Change permissions recursively
+    chown user file.txt             Change owner
+    chown user:group file.txt       Change owner and group
+    chgrp group file.txt            Change group
+    umask                           Display default permission mask
+
+    10. COMPRESSION AND EXTRACTION
+    ------------------------------
+    zip archive.zip file.txt        Compress file
+    zip -r archive.zip folder/      Compress directory
+    unzip archive.zip               Extract ZIP
+    unzip -l archive.zip            List ZIP contents
+    tar -cvf archive.tar folder/    Create TAR
+    tar -xvf archive.tar            Extract TAR
+    tar -czvf archive.tar.gz folder/ Create compressed TAR
+    tar -xzvf archive.tar.gz        Extract compressed TAR
+    gzip file.txt                   Compress using GZIP
+    gunzip file.txt.gz              Decompress GZIP
+    7z x archive.7z                 Extract 7-Zip archive
+
+    11. TEXT PROCESSING
+    -------------------
+    sort file.txt                   Sort alphabetically
+    sort -r file.txt                Reverse sort
+    sort -n file.txt                Numeric sort
+    uniq file.txt                   Remove adjacent duplicate lines
+    sort -u file.txt                Sort and remove duplicates
+    cut -c 1-5 file.txt              Extract first five characters per line
+    cut -d "," -f 1 file.csv         Extract first simple CSV field
+    awk '{print $1}' file.txt       Print first column
+    diff a.txt b.txt                Compare files
+    cmp a.txt b.txt                 Compare byte by byte
+    paste a.txt b.txt               Combine side by side
+    cat a.txt b.txt > c.txt          Merge files
+    split -l 100 file.txt           Split every 100 lines
+    tr 'a-z' 'A-Z' < file.txt        Convert lowercase to uppercase
+
+    12. REDIRECTION AND PIPES
+    -------------------------
+    >                               Write/overwrite output
+    >>                              Append output
+    <                               Read input from file
+    |                               Pipe output to another command
+    2>                              Redirect errors
+    2>>                             Append errors
+    &>                              Redirect output and errors (Bash/Zsh)
+
+    ls -la > files.txt
+    cat file.txt | grep "hello"
+    ls -la | less
+    echo "Hello World" | tee file.txt
+    echo "New line" | tee -a file.txt
+
+    13. FILE LINKS
+    --------------
+    ln file.txt link.txt            Create hard link
+    ln -s file.txt link.txt         Create symbolic link
+    readlink link.txt               Display symbolic link target
+    realpath file.txt               Display absolute resolved path
+    unlink link.txt                 Remove link
+
+    14. DOWNLOADS AND TRANSFERS
+    ---------------------------
+    wget URL                        Download file
+    wget -c URL                     Resume download
+    curl -O URL                     Download using remote filename
+    curl -o file.txt URL             Download with custom filename
+    scp file.txt user@host:/path/    Transfer file to remote machine
+    scp -r folder user@host:/path/   Transfer directory
+    rsync -av source/ destination/   Synchronize directories
+
+    15. COMMAND HELP
+    ----------------
+    man cat                         Open manual
+    cat --help                      Display options
+    whatis cat                      Short description
+    apropos file                    Find related manual pages
+    history                         Previously executed commands
+    clear                           Clear terminal
+
+    Some utilities (tree, locate, 7z, etc.) may require installation.
+
+    PRACTICE EXERCISE
+    -----------------
+    mkdir linux-practice
+    cd linux-practice
+    touch hello.txt
+    echo "Hello World" > hello.txt
+    echo "Learning Kali Linux" >> hello.txt
+    cat hello.txt
+    nano hello.txt
+    cp hello.txt backup.txt
+    mv backup.txt renamed.txt
+    ls -lah
+    grep "Linux" hello.txt
+    wc -l hello.txt
+    chmod 644 hello.txt
+    mkdir backup
+    mv renamed.txt backup/
+    tree
+    rm -i backup/renamed.txt
+    rmdir backup
+
+    COMMANDS TO MEMORIZE FIRST
+    -------------------------
+    ls, cd, pwd, mkdir, touch, cat, nano, echo, cp, mv, rm, grep,
+    find, chmod, head, tail, less, wc, sort, tar.
