@@ -1,6 +1,4 @@
-    KALI LINUX — FILE MANAGEMENT CHEAT SHEET
-    ========================================
-
+   
     1. FILE CREATION
     ----------------
     touch file.txt                  Create empty file or update timestamps
